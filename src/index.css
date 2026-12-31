@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-desk: #0d121a;
+  --bg-desk-deep: #090d13;
+  --bg-desk-panel: #141b26;
+  --bg-desk-panel-hover: #1b2433;
+  --bg-desk-elevated: #18212f;
+  --border-desk: rgba(238, 229, 210, 0.12);
+  --border-desk-strong: rgba(238, 229, 210, 0.22);
+  --ink-on-desk: #f1eadc;
+  --ink-on-desk-muted: #aeb7c6;
+  --ink-on-desk-faint: #8792a5;
+
+  /* Warm archival paper card */
+  --bg-paper: #f4efe3;
+  --bg-paper-alt: #ece5d5;
+  --bg-paper-hover: #f9f5eb;
+  --border-paper: #d7ccb5;
+  --border-paper-strong: #c2b498;
+  --ink-on-paper: #171b22;
+  --ink-on-paper-muted: #4b505c;
+  --ink-on-paper-faint: #626673;
+
+  /* Single bright accent: Desk-lamp vermilion-amber */
+  --accent: #e06324;
+  --accent-bright: #f28444;
+  --accent-on-paper: #a83c0c;
+  --accent-soft-desk: rgba(224, 99, 36, 0.18);
+  --accent-soft-paper: rgba(224, 99, 36, 0.18);
+  --mark-bg: rgba(240, 146, 52, 0.34);
+  --mark-ink: #171b22;
+  --mark-diff-bg: rgba(168, 60, 12, 0.2);
+  --bg-diff-sticky: #f0dfC5;
+
+  /* Ink-stamp semantic colours (all >= 4.5:1 on --bg-paper) */
+  --stamp-active: #1a5e3f;
+  --stamp-amalgamated: #234b7a;
+  --stamp-liquidation: #804809;
+  --stamp-strike: #8a212e;
+
+  --shadow-paper: 0 10px 28px -12px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
+  --shadow-paper-hover: 0 16px 36px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(224, 99, 36, 0.45);
+  --shadow-search: 0 22px 54px -20px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+
+  --desk-glow: radial-gradient(900px 460px at 50% -60px, rgba(224, 118, 52, 0.18), transparent 70%),
+    radial-gradient(640px 420px at 85% 95%, rgba(62, 92, 134, 0.16), transparent 72%);
+}
+
+[data-theme="light"] {
+  --bg-desk: #e9e2d4;
+  --bg-desk-deep: #dfd6c5;
+  --bg-desk-panel: #f5f0e5;
+  --bg-desk-panel-hover: #ece5d6;
+  --bg-desk-elevated: #fbf8f1;
+  --border-desk: rgba(23, 27, 34, 0.13);
+  --border-desk-strong: rgba(23, 27, 34, 0.24);
+  --ink-on-desk: #171b22;
+  --ink-on-desk-muted: #464b57;
+  --ink-on-desk-faint: #5c616e;
+
+  --bg-paper: #fdfaf3;
+  --bg-paper-alt: #f2ece0;
+  --bg-paper-hover: #ffffff;
+  --border-paper: #d9ceb8;
+  --border-paper-strong: #bfb095;
+  --ink-on-paper: #171b22;
+  --ink-on-paper-muted: #464b57;
+  --ink-on-paper-faint: #5d6270;
+
+  --accent: #b8420e;
+  --accent-bright: #cf521a;
+  --accent-on-paper: #9e370a;
+  --accent-soft-desk: rgba(184, 66, 14, 0.12);
+  --accent-soft-paper: rgba(184, 66, 14, 0.12);
+  --mark-bg: rgba(235, 138, 48, 0.3);
+  --mark-ink: #171b22;
+  --mark-diff-bg: rgba(184, 66, 14, 0.18);
+  --bg-diff-sticky: #f8e8d2;
+
+  --stamp-active: #16593b;
+  --stamp-amalgamated: #1e4675;
+  --stamp-liquidation: #784206;
+  --stamp-strike: #841d2a;
+
+  --shadow-paper: 0 8px 22px -14px rgba(32, 24, 12, 0.28), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  --shadow-paper-hover: 0 14px 30px -14px rgba(32, 24, 12, 0.34), 0 0 0 1px rgba(184, 66, 14, 0.42);
+  --shadow-search: 0 18px 42px -18px rgba(32, 24, 12, 0.25), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+
+  --desk-glow: radial-gradient(880px 440px at 50% -80px, rgba(217, 114, 48, 0.12), transparent 70%),
+    radial-gradient(600px 400px at 15% 100%, rgba(120, 102, 72, 0.1), transparent 70%);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-desk);
+    color: var(--ink-on-desk);
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-desk);
+    background-image: var(--desk-glow);
+    background-attachment: fixed;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--mark-bg);
+    color: var(--ink-on-paper);
+  }
+
+  button,
+  a,
+  input {
+    touch-action: manipulation;
+  }
+}
+
+.font-serif-display {
+  font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle archival ruling grid on the desk canvas */
+.desk-surface {
+  position: relative;
+}
+.desk-surface::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.045;
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+[data-theme="light"] .desk-surface::before {
+  opacity: 0.055;
+}
+
+/* Warm paper dossier card with crisp hairline & subtle grain */
+.paper-card {
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(rgba(110, 88, 52, 0.04) 0.75px, transparent 0.75px);
+  background-size: 6px 6px;
+  color: var(--ink-on-paper);
+  border: 1px solid var(--border-paper);
+  box-shadow: var(--shadow-paper);
+  transition: box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.paper-card:hover {
+  background-color: var(--bg-paper-hover);
+  box-shadow: var(--shadow-paper-hover);
+  border-color: var(--border-paper-strong);
+}
+
+.paper-card-focused {
+  border-color: var(--accent-on-paper);
+  box-shadow: 0 0 0 2px var(--accent), var(--shadow-paper-hover);
+}
+
+/* Rubber ink stamp treatment */
+.ink-stamp {
+  border-width: 1.5px;
+  border-style: solid;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.65rem;
+  line-height: 1;
+  padding: 0.34rem 0.5rem;
+  border-radius: 3px;
+  transform: rotate(-1.5deg);
+  box-shadow: inset 0 0 0 1px currentColor;
+  outline: 1px solid transparent;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.search-shell {
+  background-color: var(--bg-paper);
+  color: var(--ink-on-paper);
+  border: 1px solid var(--border-paper-strong);
+  box-shadow: var(--shadow-search);
+}
+
+.search-shell:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft-desk), var(--shadow-search);
+}
+
+/* Highlight mark styling like an amber highlighter pen on paper */
+.match-mark {
+  background-color: var(--mark-bg);
+  color: var(--mark-ink);
+  border-radius: 2px;
+  padding: 0 1.5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.cin-diff-char {
+  background-color: var(--mark-diff-bg);
+  color: var(--accent-on-paper);
+  border-bottom: 2px solid var(--accent-on-paper);
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: 700;
+}
+
+/* Respect reduced motion cleanly for CSS transitions */
+@media (prefers-reduced-motion: reduce) {
+  .paper-card,
+  .ink-stamp,
+  * {
+    scroll-behavior: auto !important;
+  }
+  .ink-stamp {
+    transform: none;
+  }
+}
+
+/* Subtle custom scrollbars for drawers & sidebars */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(135, 146, 165, 0.35);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
